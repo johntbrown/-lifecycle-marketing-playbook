@@ -2,6 +2,8 @@
 
 A practical framework for building lifecycle marketing as a growth system, not a collection of campaigns.
 
+[Read the playbook](https://johntbrown.github.io/-lifecycle-marketing-playbook/) · [Open the calculators](https://johntbrown.github.io/-lifecycle-marketing-playbook/tools/)
+
 ## Core Thesis
 
 Lifecycle marketing should move a customer through a connected sequence:

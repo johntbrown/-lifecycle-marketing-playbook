@@ -1,7 +1,8 @@
 # Changelog
 
-## 1.0.0 (release candidate)
+## 1.0.0
 
+- Publish the documentation and calculators on GitHub Pages.
 - Index all seven signature frameworks and preserve the existing lifecycle chapters.
 - Highlight campaign and experiment templates, case studies, and applied AI workflows.
 - Redesign the static documentation and calculator pages with responsive navigation, focus styles, and page metadata.
