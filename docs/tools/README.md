@@ -1,0 +1,3 @@
+# Calculator methodology
+
+The browser tool calculates buyer-rate lift, incremental buyers and net revenue from assigned treatment/control populations. It also calculates renewal completion and payment recovery. Counts must be nonnegative integers; denominators must be positive and successes cannot exceed eligible counts. Revenue is net revenue for the identical observation window. Estimates are descriptive, not significance tests. Test: 120/1000 versus 100/1000, revenue 9600 versus 8000, yields 2 percentage points, 20 buyers and $1600. Renewal 80/100 yields 80%; payment recovery 25/50 yields 50%. Zero denominators must reject.
