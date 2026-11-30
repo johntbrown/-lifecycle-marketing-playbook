@@ -1,6 +1,6 @@
 # Case Study: Turning Campaign Creative Into an Evergreen Content System
 
-> Portfolio-safe example. Company-specific data and names are intentionally omitted.
+> Illustrative scenario. Any example inputs are synthetic. Company details and results are omitted.
 
 ## The Problem
 

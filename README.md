@@ -44,17 +44,22 @@ The job is not simply to send more email or SMS. The job is to reduce friction, 
 
 This repository is a living portfolio of lifecycle strategy, operating principles, and practical frameworks developed across DTC, subscription, CRM, and retention environments. Examples are generalized and intentionally avoid confidential company data.
 
-## Applied frameworks and resources
+## Seven signature frameworks
 
-- [Lifecycle maturity index](01-strategy/lifecycle-maturity-index.md)
-- [Discount dependency matrix](02-acquisition/discount-dependency-matrix.md)
-- [Customer readiness](03-onboarding/customer-readiness-framework.md) and [Expectation, Habit, Proof](03-onboarding/expectation-habit-proof.md)
-- [Rebill protection](04-retention/rebill-protection.md) and [Churn diagnostic tree](04-retention/churn-diagnostic-tree.md)
-- [Incrementality-first measurement](06-measurement/incrementality-first.md)
+1. [Lifecycle maturity index](01-strategy/lifecycle-maturity-index.md)
+2. [Discount dependency matrix](02-acquisition/discount-dependency-matrix.md)
+3. [Customer readiness](03-onboarding/customer-readiness-framework.md)
+4. [Expectation, Habit, Proof](03-onboarding/expectation-habit-proof.md)
+5. [Rebill protection](04-retention/rebill-protection.md)
+6. [Churn diagnostic tree](04-retention/churn-diagnostic-tree.md)
+7. [Incrementality-first measurement](06-measurement/incrementality-first.md)
+
+## Applied resources
+
 - [Creative systems](07-creative/), [digital experience](08-digital-experience/) and [case studies](09-case-studies/)
 - [Campaign brief and QA](07-templates/campaign-brief-and-qa.md), [executive reporting](07-templates/executive-report.md), [journey audit](10-templates/journey-audit-template.md)
 - [AI and automation](11-ai-and-automation/README.md)
-- [Calculator methodology](docs/tools/README.md) and [interactive calculator](docs/tools/index.html)
+- [Calculator methodology](docs/tools/README.md) and [calculator source](docs/tools/index.html)
 
 ## Documentation site
 
@@ -65,3 +70,5 @@ The static site lives in [docs](docs/). See [publishing instructions](docs/READM
 See [CONTRIBUTING.md](CONTRIBUTING.md). All new examples are illustrative, not employer performance claims. Frameworks are practitioner heuristics, not independently validated predictive models.
 
 Maintained by John Brown | [johntbrown.org](https://johntbrown.org)
+
+See [licensing and exclusions](LICENSING.md) for reuse terms.
