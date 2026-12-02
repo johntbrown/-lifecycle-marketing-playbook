@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lifecycle calculators | John Brown</title>
-  <meta name="description" content="Estimate conversion lift, incremental buyers and revenue, renewal completion, and dunning recovery.">
+  <title>Free CRM and Lifecycle Marketing Calculators | John Brown</title>
+  <meta name="description" content="Free calculators for customer lifetime value, churn, incremental revenue, discount profitability, cohort retention, CRM maturity, platform selection, roadmaps and email deliverability.">
   <meta property="og:title" content="Lifecycle calculators | John Brown">
-  <meta property="og:description" content="Estimate conversion lift, incremental buyers and revenue, renewal completion, and dunning recovery.">
+  <meta property="og:description" content="Free calculators for customer lifetime value, churn, incremental revenue, discount profitability, cohort retention, CRM maturity, platform selection, roadmaps and email deliverability.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="../style.css">
 </head>
@@ -18,10 +18,12 @@
     <a href="https://github.com/johntbrown/-lifecycle-marketing-playbook">GitHub</a>
   </nav></header>
   <main id="main" tabindex="-1">
-    <h1>Lifecycle calculators</h1>
+    <h1>Free lifecycle marketing calculators and tools</h1>
     <p>Default values use synthetic data. Compare groups over the same observation window and enter revenue in USD.</p>
     <p><a href="https://github.com/johntbrown/-lifecycle-marketing-playbook/blob/main/docs/tools/README.md">Methodology and limitations</a></p>
 
+    <p>All calculations run locally in your browser. No tool inputs are sent to a server by the calculator code. Examples are synthetic.</p>
+    <h2>Tool directory</h2><ul><li><a href="#hold">Incremental revenue and holdout calculator</a></li><li><a href="#rates">Renewal and payment recovery rates</a></li><li><a href="#maturity">Lifecycle Maturity Assessment</a></li><li><a href="#ltv">Customer Lifetime Value and CAC Calculator</a></li><li><a href="#churn">Subscription Churn Simulator</a></li><li><a href="#discount">Discount Profitability Calculator</a></li><li><a href="#cohort">Retention Cohort Analyzer</a></li><li><a href="#crm">CRM Platform Selection Scorecard</a></li><li><a href="#roadmap">Lifecycle Roadmap Prioritizer</a></li><li><a href="#deliverability">Email Deliverability Health Assessment</a></li></ul>
       <form id="hold">
       <fieldset>
       <legend>Holdout test</legend>
@@ -42,7 +44,84 @@
       <label>Payments recovered<input required type="number" min="0" step="1" id="ds" value="25"></label>
       <button type="submit">Calculate rates</button>
       <output id="rresult" aria-live="polite"></output></fieldset></form>
+<section id="maturity"><h2>Lifecycle Maturity Assessment</h2><p>Score six dimensions: 0 absent, 1 reactive, 2 documented, 3 measured, 4 validated. Blank means unknown.</p><form data-tool="maturity"><fieldset><legend>Lifecycle Maturity Assessment</legend><label>Data reliability<input name="data" type="number"  value="2" min="0" max="4" step="1"></label>
+<label>Journey coverage<input name="coverage" type="number"  value="3" min="0" max="4" step="1"></label>
+<label>Customer-state segmentation<input name="segment" type="number"  value="1" min="0" max="4" step="1"></label>
+<label>Experimentation<input name="test" type="number"  value="1" min="0" max="4" step="1"></label>
+<label>Production governance<input name="governance" type="number"  value="2" min="0" max="4" step="1"></label>
+<label>Cross-functional ownership<input name="owner" type="number"  value="2" min="0" max="4" step="1"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Average known scores; report missing dimensions and weakest areas. Planning heuristic, not a benchmark. <a href="https://www.johntbrown.org/post/lifecycle-maturity-index">Read the related guide.</a></p></section>
+<section id="ltv"><h2>Customer Lifetime Value and CAC Calculator</h2><p>Use a mature cohort, net revenue after discounts/refunds, and variable costs excluding acquisition.</p><form data-tool="ltv"><fieldset><legend>Customer Lifetime Value and CAC Calculator</legend><label>Acquired customers<input name="customers" type="number" required value="1000" min="1"  step="1"></label>
+<label>Net revenue ($)<input name="revenue" type="number" required value="120000"   step="0.01"></label>
+<label>Variable costs ($)<input name="variable" type="number" required value="75000" min="0"  step="0.01"></label>
+<label>Acquisition costs ($)<input name="acquisition" type="number" required value="30000" min="0"  step="0.01"></label>
+<label>Observation days<input name="days" type="number" required value="180" min="1"  step="1"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Revenue/customer = revenue ÷ customers; pre-CAC contribution = (revenue − variable costs) ÷ customers; CAC = acquisition cost ÷ customers; subtract CAC for after-acquisition contribution. Fixed-horizon value, not a lifetime forecast. <a href="https://www.johntbrown.org/post/customer-lifetime-value-guide">Read the related guide.</a></p></section>
+<section id="churn"><h2>Subscription Churn Simulator</h2><p>Compare two constant per-cycle churn assumptions for an existing subscriber cohort.</p><form data-tool="churn"><fieldset><legend>Subscription Churn Simulator</legend><label>Starting subscribers<input name="start" type="number" required value="10000" min="1"  step="1"></label>
+<label>Baseline churn (%)<input name="baseline" type="number" required value="12" min="0" max="100" step="0.01"></label>
+<label>Scenario churn (%)<input name="proposed" type="number" required value="10" min="0" max="100" step="0.01"></label>
+<label>Renewal cycles<input name="cycles" type="number" required value="6" min="1" max="120" step="1"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Remaining = starting cohort × (1 − churn rate)^cycles. No new acquisitions or reactivations; fractional counts are expectations, not forecasts. <a href="https://www.johntbrown.org/post/subscription-retention-guide">Read the related guide.</a></p></section>
+<section id="discount"><h2>Discount Profitability Calculator</h2><p>Compare two acquisition offers at equal eligible traffic and maturity. Contribution inputs must already include discounts, refunds, variable and acquisition costs.</p><form data-tool="discount"><fieldset><legend>Discount Profitability Calculator</legend><label>Eligible audience per offer<input name="audience" type="number" required value="10000" min="1"  step="1"></label>
+<label>Offer A conversion (%)<input name="baseRate" type="number" required value="3" min="0" max="100" step="0.01"></label>
+<label>Offer A contribution/customer ($)<input name="baseValue" type="number" required value="38"   step="0.01"></label>
+<label>Offer B conversion (%)<input name="testRate" type="number" required value="4" min="0" max="100" step="0.01"></label>
+<label>Offer B contribution/customer ($)<input name="testValue" type="number" required value="30"   step="0.01"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Total expected contribution = eligible audience × conversion rate × contribution/customer. Observational inputs do not establish causality. <a href="https://www.johntbrown.org/post/discount-dependency-matrix">Read the related guide.</a></p></section>
+<section id="cohort"><h2>Retention Cohort Analyzer</h2><p>Compare matched, mature 30/60/90-day cohorts with a consistent retained-customer definition.</p><form data-tool="cohort"><fieldset><legend>Retention Cohort Analyzer</legend><label>Cohort A initial size<input name="a" type="number" required value="1000" min="1"  step="1"></label>
+<label>A retained at day 30<input name="a30" type="number" required value="800" min="0"  step="1"></label>
+<label>A retained at day 60<input name="a60" type="number" required value="650" min="0"  step="1"></label>
+<label>A retained at day 90<input name="a90" type="number" required value="550" min="0"  step="1"></label>
+<label>Cohort B initial size<input name="b" type="number" required value="1000" min="1"  step="1"></label>
+<label>B retained at day 30<input name="b30" type="number" required value="820" min="0"  step="1"></label>
+<label>B retained at day 60<input name="b60" type="number" required value="690" min="0"  step="1"></label>
+<label>B retained at day 90<input name="b90" type="number" required value="590" min="0"  step="1"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Retention = retained ÷ original size. Differences are percentage points; counts can rise if reactivation is included. No causal interpretation without a suitable experiment. <a href="https://www.johntbrown.org/post/customer-retention-guide">Read the related guide.</a></p></section>
+<section id="crm"><h2>CRM Platform Selection Scorecard</h2><p>Compare two platforms on an evidence-based 0–5 scale; set relative weights. 0 = absent, 5 = fully meets requirements.</p><form data-tool="crm"><fieldset><legend>CRM Platform Selection Scorecard</legend><label>Data and integrations weight<input name="w0" type="number" required value="30" min="0" max="100" step="1"></label>
+<label>Platform A: Data and integrations<input name="a0" type="number" required value="4" min="0" max="5" step="1"></label>
+<label>Platform B: Data and integrations<input name="b0" type="number" required value="3" min="0" max="5" step="1"></label>
+<label>Journey orchestration weight<input name="w1" type="number" required value="25" min="0" max="100" step="1"></label>
+<label>Platform A: Journey orchestration<input name="a1" type="number" required value="4" min="0" max="5" step="1"></label>
+<label>Platform B: Journey orchestration<input name="b1" type="number" required value="5" min="0" max="5" step="1"></label>
+<label>Experimentation weight<input name="w2" type="number" required value="20" min="0" max="100" step="1"></label>
+<label>Platform A: Experimentation<input name="a2" type="number" required value="3" min="0" max="5" step="1"></label>
+<label>Platform B: Experimentation<input name="b2" type="number" required value="4" min="0" max="5" step="1"></label>
+<label>Governance weight<input name="w3" type="number" required value="15" min="0" max="100" step="1"></label>
+<label>Platform A: Governance<input name="a3" type="number" required value="5" min="0" max="5" step="1"></label>
+<label>Platform B: Governance<input name="b3" type="number" required value="3" min="0" max="5" step="1"></label>
+<label>Cost and operating effort weight<input name="w4" type="number" required value="10" min="0" max="100" step="1"></label>
+<label>Platform A: Cost and operating effort<input name="a4" type="number" required value="3" min="0" max="5" step="1"></label>
+<label>Platform B: Cost and operating effort<input name="b4" type="number" required value="4" min="0" max="5" step="1"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Weighted score = sum(weight × score) ÷ sum(weights). Mandatory privacy, consent and security requirements override any numerical score. <a href="https://www.johntbrown.org/post/crm-strategy-guide">Read the related guide.</a></p></section>
+<section id="roadmap"><h2>Lifecycle Roadmap Prioritizer</h2><p>Rank four workstreams using impact and confidence (1–5) and relative effort (1–20).</p><form data-tool="roadmap"><fieldset><legend>Lifecycle Roadmap Prioritizer</legend><label>Onboarding impact<input name="i0" type="number" required value="5" min="1" max="5" step="1"></label>
+<label>Onboarding confidence<input name="c0" type="number" required value="4" min="1" max="5" step="1"></label>
+<label>Onboarding effort<input name="e0" type="number" required value="5" min="1" max="20" step="1"></label>
+<label>Rebill protection impact<input name="i1" type="number" required value="5" min="1" max="5" step="1"></label>
+<label>Rebill protection confidence<input name="c1" type="number" required value="4" min="1" max="5" step="1"></label>
+<label>Rebill protection effort<input name="e1" type="number" required value="3" min="1" max="20" step="1"></label>
+<label>Winback impact<input name="i2" type="number" required value="3" min="1" max="5" step="1"></label>
+<label>Winback confidence<input name="c2" type="number" required value="3" min="1" max="5" step="1"></label>
+<label>Winback effort<input name="e2" type="number" required value="2" min="1" max="20" step="1"></label>
+<label>Data foundation impact<input name="i3" type="number" required value="5" min="1" max="5" step="1"></label>
+<label>Data foundation confidence<input name="c3" type="number" required value="5" min="1" max="5" step="1"></label>
+<label>Data foundation effort<input name="e3" type="number" required value="8" min="1" max="20" step="1"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Priority = impact × confidence ÷ effort. Handle dependencies and mandatory fixes first. An illustrative planning heuristic, not a validated model. <a href="https://www.johntbrown.org/post/lifecycle-marketing-guide">Read the related guide.</a></p></section>
+<section id="deliverability"><h2>Email Deliverability Health Assessment</h2><p>Compare observed rates to your own approved thresholds. All counts must cover the same period.</p><form data-tool="deliverability"><fieldset><legend>Email Deliverability Health Assessment</legend><label>Attempted sends<input name="sent" type="number" required value="100000" min="1"  step="1"></label>
+<label>Delivered emails<input name="delivered" type="number" required value="98500" min="1"  step="1"></label>
+<label>Spam complaints<input name="complaints" type="number" required value="8" min="0"  step="1"></label>
+<label>Unsubscribes<input name="unsubs" type="number" required value="200" min="0"  step="1"></label>
+<label>Hard bounces<input name="hard" type="number" required value="500" min="0"  step="1"></label>
+<label>Complaint threshold (%)<input name="ct" type="number" required value="0.01" min="0" max="100" step="0.001"></label>
+<label>Unsubscribe threshold (%)<input name="ut" type="number" required value="0.3" min="0" max="100" step="0.001"></label>
+<label>Hard-bounce threshold (%)<input name="ht" type="number" required value="1" min="0" max="100" step="0.001"></label><button type="submit">Calculate</button><output aria-live="polite"></output></fieldset></form><p><strong>Method:</strong> Complaints and unsubscribes ÷ delivered; hard bounces ÷ attempted sends. Thresholds are editable examples, not universal mailbox-provider limits. Check provider reputation separately. <a href="https://www.johntbrown.org/post/your-lifecycle-revenue-has-a-deliverability-risk-a-2026-crm-audit">Read the related guide.</a></p></section>
     <script type="module" src="calculator.mjs"></script>
+<script type="module">
+function calculate(id,v){const n=k=>v[k],fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:1}),money=x=>new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(x),line=(a,b)=>a+": "+b,fail=m=>{throw new RangeError(m)},check=(x,max)=>{if(!Number.isSafeInteger(x)||x<0||x>max)fail("Counts must be whole numbers within their eligible totals.")};
+switch(id){
+case "maturity":{const keys=["data","coverage","segment","test","governance","owner"],names=["Data reliability","Journey coverage","Customer-state segmentation","Experimentation","Production governance","Cross-functional ownership"],a=keys.map((k,i)=>[names[i],n(k)]).filter(x=>Number.isFinite(x[1]));if(!a.length)fail("Enter at least one score.");return [line("Mean score",(a.reduce((s,x)=>s+x[1],0)/a.length).toFixed(2)+" / 4"),line("Scored dimensions",a.length+" of 6"),line("Missing",6-a.length),line("Lowest scored",a.filter(x=>x[1]===Math.min(...a.map(z=>z[1]))).map(x=>x[0]).join(", "))];}
+case "ltv":{let a=n("customers"),c=(n("revenue")-n("variable"))/a,k=n("acquisition")/a;return [line("Revenue/customer",money(n("revenue")/a)),line("Contribution before CAC/customer",money(c)),line("CAC",money(k)),line("Contribution after CAC/customer",money(c-k)),line("Contribution-to-CAC",k===0?"Undefined (zero CAC)":(c/k).toFixed(2)+"×"),line("Horizon",n("days")+" days")];}
+case "churn":{let a=n("start")*(1-n("baseline")/100)**n("cycles"),b=n("start")*(1-n("proposed")/100)**n("cycles");return [line("Baseline subscribers remaining",fmt(a)),line("Scenario subscribers remaining",fmt(b)),line("Difference",fmt(b-a))];}
+case "discount":{let a=n("audience")*n("baseRate")/100,b=n("audience")*n("testRate")/100;return [line("Expected acquired A / B",fmt(a)+" / "+fmt(b)),line("Offer A contribution",money(a*n("baseValue"))),line("Offer B contribution",money(b*n("testValue"))),line("B minus A",money(b*n("testValue")-a*n("baseValue")))];}
+case "cohort":return [30,60,90].map(d=>{check(n("a"+d),n("a"));check(n("b"+d),n("b"));let a=n("a"+d)/n("a")*100,b=n("b"+d)/n("b")*100;return line("Day "+d,a.toFixed(2)+"% vs "+b.toFixed(2)+"% (B minus A: "+(b-a).toFixed(2)+" pp)");});
+case "crm":{let keys=[0,1,2,3,4],sum=keys.reduce((s,i)=>s+n("w"+i),0);if(!sum)fail("Enter at least one positive weight.");let score=k=>keys.reduce((s,i)=>s+n("w"+i)*n(k+i),0)/sum;return [line("Platform A",score("a").toFixed(2)+" / 5"),line("Platform B",score("b").toFixed(2)+" / 5"),line("B minus A",(score("b")-score("a")).toFixed(2))];}
+case "roadmap":return ["Onboarding","Rebill protection","Winback","Data foundation"].map((label,i)=>({label,score:n("i"+i)*n("c"+i)/n("e"+i)})).sort((a,b)=>b.score-a.score).map((x,i)=>line((i+1)+". "+x.label,x.score.toFixed(2)));
+case "deliverability":check(n("delivered"),n("sent"));check(n("complaints"),n("delivered"));check(n("unsubs"),n("delivered"));check(n("hard"),n("sent")-n("delivered"));return [["Complaint",n("complaints")/n("delivered")*100,n("ct")],["Unsubscribe",n("unsubs")/n("delivered")*100,n("ut")],["Hard bounce",n("hard")/n("sent")*100,n("ht")]].map(([label,r,t])=>line(label,r.toFixed(3)+"% ("+(r>t?"Above":"At or below")+" threshold "+t+"%)"));
+default:fail("Unknown tool.");}}
+for(const form of document.querySelectorAll("form[data-tool]")){const out=form.querySelector("output");form.addEventListener("input",()=>{out.textContent="";});form.addEventListener("submit",event=>{event.preventDefault();try{const v={};for(const input of form.querySelectorAll("input")){if(input.value===""&&form.dataset.tool==="maturity")continue;if(!input.validity.valid||!Number.isFinite(input.valueAsNumber)||Math.abs(input.valueAsNumber)>Number.MAX_SAFE_INTEGER)throw new RangeError("Enter valid numbers within the supported range.");v[input.name]=input.valueAsNumber;}out.textContent=calculate(form.dataset.tool,v).join("\n");}catch(e){out.textContent=e instanceof RangeError?e.message:"Unable to calculate; check the inputs.";}});}
+</script>
   </main>
   <footer>Maintained by <a href="https://johntbrown.org">John Brown</a>.</footer>
 </body>
